@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: agro-platform
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/agro_platform
+    username: agro
+    password: agro
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml

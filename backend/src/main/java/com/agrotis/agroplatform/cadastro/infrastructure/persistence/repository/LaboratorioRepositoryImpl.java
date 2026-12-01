@@ -1,0 +1,51 @@
+package com.agrotis.agroplatform.cadastro.infrastructure.persistence.repository;
+
+import com.agrotis.agroplatform.cadastro.domain.model.Laboratorio;
+import com.agrotis.agroplatform.cadastro.domain.repository.LaboratorioRepository;
+import com.agrotis.agroplatform.cadastro.infrastructure.persistence.mapper.CadastroMapper;
+import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public class LaboratorioRepositoryImpl implements LaboratorioRepository {
+
+    private final SpringDataLaboratorioRepository jpaRepository;
+    private final CadastroMapper mapper;
+
+    public LaboratorioRepositoryImpl(SpringDataLaboratorioRepository jpaRepository, CadastroMapper mapper) {
+        this.jpaRepository = jpaRepository;
+        this.mapper = mapper;
+    }
+
+    @Override
+    public Laboratorio save(Laboratorio laboratorio) {
+        return mapper.toDomain(jpaRepository.save(mapper.toEntity(laboratorio)));
+    }
+
+    @Override
+    public Optional<Laboratorio> findById(Long id) {
+        return jpaRepository.findById(id).map(mapper::toDomain);
+    }
+
+    @Override
+    public Optional<Laboratorio> findByInscricaoFiscal(InscricaoFiscal inscricaoFiscal) {
+        return jpaRepository.findByInscricaoFiscal(inscricaoFiscal.valor()).map(mapper::toDomain);
+    }
+
+    @Override
+    public List<Laboratorio> findAll() {
+        return jpaRepository.findAll().stream().map(mapper::toDomain).toList();
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        jpaRepository.deleteById(id);
+    }
+
+    @Override
+    public boolean existsById(Long id) {
+        return jpaRepository.existsById(id);
+    }
+}

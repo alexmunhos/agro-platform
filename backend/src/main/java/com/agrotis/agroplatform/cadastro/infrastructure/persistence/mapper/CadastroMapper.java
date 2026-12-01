@@ -1,0 +1,104 @@
+package com.agrotis.agroplatform.cadastro.infrastructure.persistence.mapper;
+
+import com.agrotis.agroplatform.cadastro.domain.model.Laboratorio;
+import com.agrotis.agroplatform.cadastro.domain.model.Produtor;
+import com.agrotis.agroplatform.cadastro.domain.model.Propriedade;
+import com.agrotis.agroplatform.cadastro.infrastructure.persistence.entity.LaboratorioJpaEntity;
+import com.agrotis.agroplatform.cadastro.infrastructure.persistence.entity.ProdutorJpaEntity;
+import com.agrotis.agroplatform.cadastro.infrastructure.persistence.entity.PropriedadeJpaEntity;
+import com.agrotis.agroplatform.shared.domain.valueobject.Endereco;
+import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
+import java.util.List;
+import org.springframework.stereotype.Component;
+
+@Component
+public class CadastroMapper {
+
+    public LaboratorioJpaEntity toEntity(Laboratorio domain) {
+        return new LaboratorioJpaEntity(
+                domain.getId(),
+                domain.getNome(),
+                domain.getInscricaoFiscal().valor(),
+                domain.getEndereco().logradouro(),
+                domain.getCreatedAt(),
+                domain.getLastModifiedAt()
+        );
+    }
+
+    public Laboratorio toDomain(LaboratorioJpaEntity entity) {
+        return new Laboratorio(
+                entity.getId(),
+                entity.getNome(),
+                new InscricaoFiscal(entity.getInscricaoFiscal()),
+                new Endereco(entity.getEndereco()),
+                entity.getCreatedAt(),
+                entity.getLastModifiedAt()
+        );
+    }
+
+    public PropriedadeJpaEntity toEntity(Propriedade domain) {
+        return new PropriedadeJpaEntity(
+                domain.getId(),
+                domain.getNome(),
+                domain.getInscricaoFiscal().valor(),
+                domain.getEndereco().logradouro(),
+                domain.getProdutorId(),
+                domain.getCreatedAt(),
+                domain.getLastModifiedAt()
+        );
+    }
+
+    public Propriedade toDomain(PropriedadeJpaEntity entity) {
+        return new Propriedade(
+                entity.getId(),
+                entity.getNome(),
+                new InscricaoFiscal(entity.getInscricaoFiscal()),
+                new Endereco(entity.getEndereco()),
+                entity.getProdutorId(),
+                entity.getCreatedAt(),
+                entity.getLastModifiedAt()
+        );
+    }
+
+    public ProdutorJpaEntity toEntity(Produtor domain) {
+        LaboratorioJpaEntity labEntity = toEntity(domain.getLaboratorio());
+        List<PropriedadeJpaEntity> propEntities = domain.getPropriedades().stream()
+                .map(this::toEntity)
+                .toList();
+
+        return new ProdutorJpaEntity(
+                domain.getId(),
+                domain.getNome(),
+                domain.getInscricaoFiscal().valor(),
+                domain.getEndereco().logradouro(),
+                domain.getDataInicial(),
+                domain.getDataFinal(),
+                domain.getObservacoes(),
+                labEntity,
+                propEntities,
+                domain.getCreatedAt(),
+                domain.getLastModifiedAt()
+        );
+    }
+
+    public Produtor toDomain(ProdutorJpaEntity entity) {
+        Laboratorio labDomain = toDomain(entity.getLaboratorio());
+        List<Propriedade> propDomains = entity.getPropriedades().stream()
+                .map(this::toDomain)
+                .toList();
+
+        return new Produtor(
+                entity.getId(),
+                entity.getNome(),
+                new InscricaoFiscal(entity.getInscricaoFiscal()),
+                new Endereco(entity.getEndereco()),
+                entity.getDataInicial(),
+                entity.getDataFinal(),
+                entity.getObservacoes(),
+                labDomain,
+                propDomains,
+                entity.getCreatedAt(),
+                entity.getLastModifiedAt()
+        );
+    }
+}

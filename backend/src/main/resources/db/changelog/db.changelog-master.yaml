@@ -1,0 +1,157 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-laboratorio
+      author: alex.souza
+      changes:
+        - createTable:
+            tableName: laboratorio
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: nome
+                  type: VARCHAR(150)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: inscricao_fiscal
+                  type: VARCHAR(14)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: endereco
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_modified_at
+                  type: TIMESTAMP
+
+  - changeSet:
+      id: 002-produtor
+      author: alex.souza
+      changes:
+        - createTable:
+            tableName: produtor
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: nome
+                  type: VARCHAR(150)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: inscricao_fiscal
+                  type: VARCHAR(14)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: endereco
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: laboratorio_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_modified_at
+                  type: TIMESTAMP
+        - addForeignKeyConstraint:
+            baseTableName: produtor
+            baseColumnNames: laboratorio_id
+            referencedTableName: laboratorio
+            referencedColumnNames: id
+            constraintName: fk_produtor_laboratorio
+
+  - changeSet:
+      id: 003-propriedade
+      author: alex.souza
+      changes:
+        - createTable:
+            tableName: propriedade
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: nome
+                  type: VARCHAR(150)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: inscricao_fiscal
+                  type: VARCHAR(14)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: endereco
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: produtor_id
+                  type: BIGINT
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_modified_at
+                  type: TIMESTAMP
+        - addForeignKeyConstraint:
+            baseTableName: propriedade
+            baseColumnNames: produtor_id
+            referencedTableName: produtor
+            referencedColumnNames: id
+            constraintName: fk_propriedade_produtor
+  - changeSet:
+      id: 004-produtor-periodo-observacoes
+      author: alex.souza
+      changes:
+        - addColumn:
+            tableName: produtor
+            columns:
+              - column:
+                  name: data_inicial
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: data_final
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: observacoes
+                  type: TEXT

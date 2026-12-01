@@ -1,1 +1,1 @@
-# agro-integration-platform
+# agro-platform
