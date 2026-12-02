@@ -29,7 +29,7 @@ class ProcessadorMensagensTest {
     private final LoteIntegracaoRepository loteRepository = mock(LoteIntegracaoRepository.class);
     private final SincronizadorCadastro sincronizador = mock(SincronizadorCadastro.class);
     private final IntegracaoProperties properties = new IntegracaoProperties(
-            new IntegracaoProperties.Worker(2000, 50),
+            new IntegracaoProperties.Worker(50),
             new IntegracaoProperties.Retry(5, Duration.ofSeconds(5)),
             EstrategiaReconciliacao.MERGE);
 

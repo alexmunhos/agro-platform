@@ -84,14 +84,6 @@ public class Produtor {
         this.lastModifiedAt = LocalDateTime.now();
     }
 
-    public void adicionarPropriedade(Propriedade propriedade) {
-        if (propriedade == null) {
-            throw new DomainException("Propriedade não pode ser nula.");
-        }
-        this.propriedades.add(propriedade);
-        this.lastModifiedAt = LocalDateTime.now();
-    }
-
     private void validar(Nome nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
                          Instant dataInicial, Instant dataFinal, Laboratorio laboratorio) {
         if (nome == null) {

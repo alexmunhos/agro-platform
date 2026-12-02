@@ -11,7 +11,7 @@ public record IntegracaoProperties(
         EstrategiaReconciliacao estrategiaReconciliacao
 ) {
 
-    public record Worker(long intervaloMs, int tamanhoLote) {}
+    public record Worker(int tamanhoLote) {}
 
     public record Retry(int maxTentativas, Duration intervaloBase) {}
 }
