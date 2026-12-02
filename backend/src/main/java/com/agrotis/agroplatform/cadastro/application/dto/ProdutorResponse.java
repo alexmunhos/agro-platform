@@ -1,7 +1,8 @@
 package com.agrotis.agroplatform.cadastro.application.dto;
 
 import com.agrotis.agroplatform.cadastro.domain.model.Produtor;
-import java.time.LocalDateTime;
+import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.List;
 
 
@@ -10,9 +11,11 @@ public record ProdutorResponse(
         String nome,
         String inscricaoFiscal,
         String endereco,
-        LocalDateTime dataInicial,
-        LocalDateTime dataFinal,
+        Instant dataInicial,
+        Instant dataFinal,
         String observacoes,
+        BigDecimal valorProducao,
+        BigDecimal percentualComissao,
         LaboratorioResponse laboratorio,
         List<PropriedadeResponse> propriedades
 ) {
@@ -25,6 +28,8 @@ public record ProdutorResponse(
                 p.getDataInicial(),
                 p.getDataFinal(),
                 p.getObservacoes(),
+                p.getValorProducao(),
+                p.getPercentualComissao(),
                 LaboratorioResponse.fromDomain(p.getLaboratorio()),
                 p.getPropriedades().stream().map(PropriedadeResponse::fromDomain).toList()
         );

@@ -39,6 +39,8 @@ public class ProdutorUseCase {
                 req.dataInicial(),
                 req.dataFinal(),
                 req.observacoes(),
+                req.valorProducao(),
+                req.percentualComissao(),
                 buscarLaboratorio(req.laboratorioId()),
                 propriedades
         );
@@ -72,6 +74,8 @@ public class ProdutorUseCase {
                 req.dataInicial(),
                 req.dataFinal(),
                 req.observacoes(),
+                req.valorProducao(),
+                req.percentualComissao(),
                 buscarLaboratorio(req.laboratorioId()),
                 propriedades
         );

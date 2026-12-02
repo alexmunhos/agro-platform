@@ -42,6 +42,7 @@ public class CadastroMapper {
                 domain.getNome(),
                 domain.getInscricaoFiscal().valor(),
                 domain.getEndereco().logradouro(),
+                domain.getAreaHectares(),
                 domain.getProdutorId(),
                 domain.getCreatedAt(),
                 domain.getLastModifiedAt()
@@ -54,6 +55,7 @@ public class CadastroMapper {
                 entity.getNome(),
                 new InscricaoFiscal(entity.getInscricaoFiscal()),
                 new Endereco(entity.getEndereco()),
+                entity.getAreaHectares(),
                 entity.getProdutorId(),
                 entity.getCreatedAt(),
                 entity.getLastModifiedAt()
@@ -69,6 +71,8 @@ public class CadastroMapper {
                 domain.getDataInicial(),
                 domain.getDataFinal(),
                 domain.getObservacoes(),
+                domain.getValorProducao(),
+                domain.getPercentualComissao(),
                 toEntity(domain.getLaboratorio()),
                 domain.getCreatedAt(),
                 domain.getLastModifiedAt()
@@ -89,6 +93,8 @@ public class CadastroMapper {
                 entity.getDataInicial(),
                 entity.getDataFinal(),
                 entity.getObservacoes(),
+                entity.getValorProducao(),
+                entity.getPercentualComissao(),
                 labDomain,
                 propDomains,
                 entity.getCreatedAt(),

@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -27,6 +28,9 @@ public class PropriedadeJpaEntity {
 
     @Column(nullable = false, length = 255)
     private String endereco;
+
+    @Column(name = "area_hectares", nullable = false, precision = 12, scale = 2)
+    private BigDecimal areaHectares;
 
     @Column(name = "produtor_id")
     private Long produtorId;

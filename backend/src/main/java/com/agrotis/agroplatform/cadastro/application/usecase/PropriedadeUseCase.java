@@ -24,7 +24,7 @@ public class PropriedadeUseCase {
         InscricaoFiscal inscricao = new InscricaoFiscal(req.inscricaoFiscal());
         validarInscricaoUnica(inscricao, null);
 
-        Propriedade prop = Propriedade.criar(req.nome(), inscricao, new Endereco(req.endereco()));
+        Propriedade prop = Propriedade.criar(req.nome(), inscricao, new Endereco(req.endereco()), req.areaHectares());
         return PropriedadeResponse.fromDomain(repository.save(prop));
     }
 
@@ -44,7 +44,7 @@ public class PropriedadeUseCase {
         InscricaoFiscal inscricao = new InscricaoFiscal(req.inscricaoFiscal());
         validarInscricaoUnica(inscricao, id);
 
-        prop.atualizar(req.nome(), inscricao, new Endereco(req.endereco()));
+        prop.atualizar(req.nome(), inscricao, new Endereco(req.endereco()), req.areaHectares());
         return PropriedadeResponse.fromDomain(repository.save(prop));
     }
 

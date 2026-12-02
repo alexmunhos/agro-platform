@@ -177,3 +177,40 @@ databaseChangeLog:
             columns:
               - column:
                   name: produtor_id
+
+  - changeSet:
+      id: 005-dados-financeiros-e-datas-utc
+      author: alex.souza
+      changes:
+        - addColumn:
+            tableName: produtor
+            columns:
+              - column:
+                  name: valor_producao
+                  type: NUMERIC(15,2)
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: percentual_comissao
+                  type: NUMERIC(5,2)
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+        - addColumn:
+            tableName: propriedade
+            columns:
+              - column:
+                  name: area_hectares
+                  type: NUMERIC(12,2)
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+        - modifyDataType:
+            tableName: produtor
+            columnName: data_inicial
+            newDataType: TIMESTAMP WITH TIME ZONE
+        - modifyDataType:
+            tableName: produtor
+            columnName: data_final
+            newDataType: TIMESTAMP WITH TIME ZONE

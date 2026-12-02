@@ -6,6 +6,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Entity
@@ -29,13 +31,19 @@ public class ProdutorJpaEntity {
     private String endereco;
 
     @Column(name = "data_inicial", nullable = false)
-    private LocalDateTime dataInicial;
+    private Instant dataInicial;
 
     @Column(name = "data_final", nullable = false)
-    private LocalDateTime dataFinal;
+    private Instant dataFinal;
 
     @Column(columnDefinition = "TEXT")
     private String observacoes;
+
+    @Column(name = "valor_producao", nullable = false, precision = 15, scale = 2)
+    private BigDecimal valorProducao;
+
+    @Column(name = "percentual_comissao", nullable = false, precision = 5, scale = 2)
+    private BigDecimal percentualComissao;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "laboratorio_id", nullable = false)

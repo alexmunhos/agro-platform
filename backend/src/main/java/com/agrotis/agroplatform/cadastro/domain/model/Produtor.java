@@ -5,28 +5,34 @@ import com.agrotis.agroplatform.shared.domain.valueobject.Endereco;
 import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
 import lombok.Getter;
 
+import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 @Getter
 public class Produtor {
 
+    private static final BigDecimal CEM = new BigDecimal("100");
+
     private Long id;
     private String nome;
     private InscricaoFiscal inscricaoFiscal;
     private Endereco endereco;
-    private LocalDateTime dataInicial;
-    private LocalDateTime dataFinal;
+    private Instant dataInicial;
+    private Instant dataFinal;
     private String observacoes;
+    private BigDecimal valorProducao;
+    private BigDecimal percentualComissao;
     private Laboratorio laboratorio;
     private final List<Propriedade> propriedades = new ArrayList<>();
     private LocalDateTime createdAt;
     private LocalDateTime lastModifiedAt;
 
     public Produtor(Long id, String nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
-                    LocalDateTime dataInicial, LocalDateTime dataFinal, String observacoes,
+                    Instant dataInicial, Instant dataFinal, String observacoes,
+                    BigDecimal valorProducao, BigDecimal percentualComissao,
                     Laboratorio laboratorio, List<Propriedade> propriedades,
                     LocalDateTime createdAt, LocalDateTime lastModifiedAt) {
         validar(nome, inscricaoFiscal, endereco, dataInicial, dataFinal, laboratorio);
@@ -37,6 +43,8 @@ public class Produtor {
         this.dataInicial = dataInicial;
         this.dataFinal = dataFinal;
         this.observacoes = observacoes;
+        this.valorProducao = validarValorProducao(valorProducao);
+        this.percentualComissao = validarPercentualComissao(percentualComissao);
         this.laboratorio = laboratorio;
         if (propriedades != null) {
             this.propriedades.addAll(propriedades);
@@ -46,14 +54,16 @@ public class Produtor {
     }
 
     public static Produtor criar(String nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
-                                 LocalDateTime dataInicial, LocalDateTime dataFinal, String observacoes,
+                                 Instant dataInicial, Instant dataFinal, String observacoes,
+                                 BigDecimal valorProducao, BigDecimal percentualComissao,
                                  Laboratorio laboratorio, List<Propriedade> propriedades) {
-        return new Produtor(null, nome, inscricaoFiscal, endereco, dataInicial, dataFinal,
-                observacoes, laboratorio, propriedades, LocalDateTime.now(), null);
+        return new Produtor(null, nome, inscricaoFiscal, endereco, dataInicial, dataFinal, observacoes,
+                valorProducao, percentualComissao, laboratorio, propriedades, LocalDateTime.now(), null);
     }
 
     public void atualizar(String nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
-                          LocalDateTime dataInicial, LocalDateTime dataFinal, String observacoes,
+                          Instant dataInicial, Instant dataFinal, String observacoes,
+                          BigDecimal valorProducao, BigDecimal percentualComissao,
                           Laboratorio laboratorio, List<Propriedade> novasPropriedades) {
         validar(nome, inscricaoFiscal, endereco, dataInicial, dataFinal, laboratorio);
         this.nome = nome.trim();
@@ -62,6 +72,8 @@ public class Produtor {
         this.dataInicial = dataInicial;
         this.dataFinal = dataFinal;
         this.observacoes = observacoes;
+        this.valorProducao = validarValorProducao(valorProducao);
+        this.percentualComissao = validarPercentualComissao(percentualComissao);
         this.laboratorio = laboratorio;
 
         this.propriedades.clear();
@@ -80,7 +92,7 @@ public class Produtor {
     }
 
     private void validar(String nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
-                         LocalDateTime dataInicial, LocalDateTime dataFinal, Laboratorio laboratorio) {
+                         Instant dataInicial, Instant dataFinal, Laboratorio laboratorio) {
         if (nome == null || nome.isBlank()) {
             throw new DomainException("Nome do produtor é obrigatório.");
         }
@@ -99,6 +111,26 @@ public class Produtor {
         if (laboratorio == null) {
             throw new DomainException("Produtor deve estar vinculado a exatamente 1 laboratório.");
         }
+    }
+
+    private BigDecimal validarValorProducao(BigDecimal valor) {
+        if (valor == null) {
+            return BigDecimal.ZERO;
+        }
+        if (valor.signum() < 0) {
+            throw new DomainException("Valor de produção não pode ser negativo.");
+        }
+        return valor;
+    }
+
+    private BigDecimal validarPercentualComissao(BigDecimal percentual) {
+        if (percentual == null) {
+            return BigDecimal.ZERO;
+        }
+        if (percentual.signum() < 0 || percentual.compareTo(CEM) > 0) {
+            throw new DomainException("Percentual de comissão deve estar entre 0 e 100.");
+        }
+        return percentual;
     }
 
 }
