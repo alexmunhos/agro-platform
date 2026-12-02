@@ -138,7 +138,7 @@ Formulário e listagem de produtores (seleção múltipla de propriedades e úni
 
 ### Observabilidade
 
-Logs em JSON (formato ECS), `correlationId` em cada requisição e `loteId`/`mensagemId` nos logs do worker. Health check em `/actuator/health`.
+No Docker, os logs saem em JSON (formato ECS), com `correlationId` em cada requisição e `loteId`/`mensagemId` nos logs do worker. Rodando local, saem em texto, que é mais fácil de ler. Para ter JSON fora do Docker, use `LOGGING_STRUCTURED_FORMAT_CONSOLE=ecs`. Health check em `/actuator/health`.
 
 ## Decisões de design
 

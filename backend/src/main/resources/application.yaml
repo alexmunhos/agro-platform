@@ -19,11 +19,6 @@ spring:
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
 
-logging:
-  structured:
-    format:
-      console: ecs
-
 springdoc:
   api-docs:
     version: openapi_3_0

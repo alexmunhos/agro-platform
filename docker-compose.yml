@@ -22,6 +22,7 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/agro_platform
       DB_USERNAME: agro
       DB_PASSWORD: agro
+      LOGGING_STRUCTURED_FORMAT_CONSOLE: ecs
     ports:
       - "8080:8080"
     depends_on:
