@@ -5,7 +5,7 @@ import com.agrotis.agroplatform.analitico.domain.FiltroLaboratorio;
 import com.agrotis.agroplatform.analitico.domain.LaboratorioAgregado;
 import com.agrotis.agroplatform.analitico.domain.LaboratorioAnaliticoRepository;
 import com.agrotis.agroplatform.financeiro.application.MotorFinanceiro;
-import com.agrotis.agroplatform.financeiro.domain.TipoEntidade;
+import com.agrotis.agroplatform.shared.domain.TipoEntidade;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;

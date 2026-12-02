@@ -1,4 +1,4 @@
-package com.agrotis.agroplatform.financeiro.domain;
+package com.agrotis.agroplatform.shared.domain;
 
 public enum TipoEntidade {
     PRODUTOR,

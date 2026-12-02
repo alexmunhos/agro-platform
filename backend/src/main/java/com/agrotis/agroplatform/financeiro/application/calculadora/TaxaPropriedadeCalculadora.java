@@ -4,7 +4,7 @@ import com.agrotis.agroplatform.financeiro.application.FinanceiroProperties;
 import com.agrotis.agroplatform.financeiro.domain.CalculadoraFinanceira;
 import com.agrotis.agroplatform.financeiro.domain.DadosFinanceirosPort;
 import com.agrotis.agroplatform.financeiro.domain.DadosPropriedade;
-import com.agrotis.agroplatform.financeiro.domain.TipoEntidade;
+import com.agrotis.agroplatform.shared.domain.TipoEntidade;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;

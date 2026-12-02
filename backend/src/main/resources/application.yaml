@@ -26,3 +26,8 @@ financeiro:
   laboratorio:
     taxa-operacional: 2000.00
     taxa-territorial-por-hectare: 3.00
+
+integracao:
+  worker:
+    intervalo-ms: 2000
+    tamanho-lote: 50

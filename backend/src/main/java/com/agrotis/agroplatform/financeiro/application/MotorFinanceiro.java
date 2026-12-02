@@ -1,7 +1,7 @@
 package com.agrotis.agroplatform.financeiro.application;
 
 import com.agrotis.agroplatform.financeiro.domain.CalculadoraFinanceira;
-import com.agrotis.agroplatform.financeiro.domain.TipoEntidade;
+import com.agrotis.agroplatform.shared.domain.TipoEntidade;
 import com.agrotis.agroplatform.shared.domain.exception.DomainException;
 import com.agrotis.agroplatform.shared.domain.exception.RecursoNaoEncontradoException;
 import java.math.BigDecimal;

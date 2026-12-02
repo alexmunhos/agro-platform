@@ -3,7 +3,7 @@ package com.agrotis.agroplatform.financeiro.application.calculadora;
 import com.agrotis.agroplatform.financeiro.domain.CalculadoraFinanceira;
 import com.agrotis.agroplatform.financeiro.domain.DadosFinanceirosPort;
 import com.agrotis.agroplatform.financeiro.domain.DadosProdutor;
-import com.agrotis.agroplatform.financeiro.domain.TipoEntidade;
+import com.agrotis.agroplatform.shared.domain.TipoEntidade;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;

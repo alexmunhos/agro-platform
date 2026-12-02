@@ -214,3 +214,143 @@ databaseChangeLog:
             tableName: produtor
             columnName: data_final
             newDataType: TIMESTAMP WITH TIME ZONE
+
+  - changeSet:
+      id: 006-integracao
+      author: alex.souza
+      changes:
+        - createTable:
+            tableName: lote_integracao
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: sistema_origem
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tipo_entidade
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: recebido_em
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: mensagem_integracao
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: lote_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_mensagem_lote
+                    references: lote_integracao(id)
+              - column:
+                  name: external_id
+                  type: VARCHAR(100)
+              - column:
+                  name: payload
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: resultado
+                  type: VARCHAR(20)
+              - column:
+                  name: tentativas
+                  type: INT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: proxima_tentativa
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: ultimo_erro
+                  type: TEXT
+              - column:
+                  name: criado_em
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: processado_em
+                  type: TIMESTAMP WITH TIME ZONE
+        - createIndex:
+            tableName: mensagem_integracao
+            indexName: idx_mensagem_status_proxima_tentativa
+            columns:
+              - column:
+                  name: status
+              - column:
+                  name: proxima_tentativa
+        - createIndex:
+            tableName: mensagem_integracao
+            indexName: idx_mensagem_lote_id
+            columns:
+              - column:
+                  name: lote_id
+        - createTable:
+            tableName: vinculo_externo
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: sistema_origem
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tipo_entidade
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: external_id
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: entidade_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: payload_hash
+                  type: VARCHAR(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: atualizado_em
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: vinculo_externo
+            columnNames: sistema_origem, tipo_entidade, external_id
+            constraintName: uk_vinculo_externo

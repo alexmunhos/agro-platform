@@ -2,7 +2,7 @@ package com.agrotis.agroplatform.financeiro.infrastructure.web;
 
 import com.agrotis.agroplatform.financeiro.application.MotorFinanceiro;
 import com.agrotis.agroplatform.financeiro.application.dto.ResultadoFinanceiroResponse;
-import com.agrotis.agroplatform.financeiro.domain.TipoEntidade;
+import com.agrotis.agroplatform.shared.domain.TipoEntidade;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
