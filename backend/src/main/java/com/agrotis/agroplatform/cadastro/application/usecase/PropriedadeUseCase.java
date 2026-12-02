@@ -7,6 +7,7 @@ import com.agrotis.agroplatform.shared.domain.exception.ConflitoException;
 import com.agrotis.agroplatform.shared.domain.exception.RecursoNaoEncontradoException;
 import com.agrotis.agroplatform.shared.domain.valueobject.Endereco;
 import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
+import com.agrotis.agroplatform.shared.domain.valueobject.Nome;
 import java.util.List;
 
 import lombok.RequiredArgsConstructor;
@@ -24,7 +25,7 @@ public class PropriedadeUseCase {
         InscricaoFiscal inscricao = new InscricaoFiscal(req.inscricaoFiscal());
         validarInscricaoUnica(inscricao, null);
 
-        Propriedade prop = Propriedade.criar(req.nome(), inscricao, new Endereco(req.endereco()), req.areaHectares());
+        Propriedade prop = Propriedade.criar(new Nome(req.nome()), inscricao, new Endereco(req.endereco()), req.areaHectares());
         return PropriedadeResponse.fromDomain(repository.save(prop));
     }
 
@@ -44,14 +45,16 @@ public class PropriedadeUseCase {
         InscricaoFiscal inscricao = new InscricaoFiscal(req.inscricaoFiscal());
         validarInscricaoUnica(inscricao, id);
 
-        prop.atualizar(req.nome(), inscricao, new Endereco(req.endereco()), req.areaHectares());
+        prop.atualizar(new Nome(req.nome()), inscricao, new Endereco(req.endereco()), req.areaHectares());
         return PropriedadeResponse.fromDomain(repository.save(prop));
     }
 
     @Transactional
     public void excluir(Long id) {
-        if (!repository.existsById(id)) {
-            throw new RecursoNaoEncontradoException("Propriedade não encontrada: " + id);
+        Propriedade prop = buscar(id);
+        if (prop.getProdutorId() != null) {
+            throw new ConflitoException("Propriedade está vinculada ao produtor " + prop.getProdutorId()
+                    + ". Desvincule-a do produtor antes de excluir.");
         }
         repository.deleteById(id);
     }

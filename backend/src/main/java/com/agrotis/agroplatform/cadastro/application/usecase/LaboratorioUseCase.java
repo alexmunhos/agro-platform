@@ -8,6 +8,7 @@ import com.agrotis.agroplatform.shared.domain.exception.ConflitoException;
 import com.agrotis.agroplatform.shared.domain.exception.RecursoNaoEncontradoException;
 import com.agrotis.agroplatform.shared.domain.valueobject.Endereco;
 import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
+import com.agrotis.agroplatform.shared.domain.valueobject.Nome;
 import java.util.List;
 
 import lombok.RequiredArgsConstructor;
@@ -26,7 +27,7 @@ public class LaboratorioUseCase {
         InscricaoFiscal inscricao = new InscricaoFiscal(req.inscricaoFiscal());
         validarInscricaoUnica(inscricao, null);
 
-        Laboratorio lab = Laboratorio.criar(req.nome(), inscricao, new Endereco(req.endereco()));
+        Laboratorio lab = Laboratorio.criar(new Nome(req.nome()), inscricao, new Endereco(req.endereco()));
         return LaboratorioResponse.fromDomain(repository.save(lab));
     }
 
@@ -46,7 +47,7 @@ public class LaboratorioUseCase {
         InscricaoFiscal inscricao = new InscricaoFiscal(req.inscricaoFiscal());
         validarInscricaoUnica(inscricao, id);
 
-        lab.atualizar(req.nome(), inscricao, new Endereco(req.endereco()));
+        lab.atualizar(new Nome(req.nome()), inscricao, new Endereco(req.endereco()));
         return LaboratorioResponse.fromDomain(repository.save(lab));
     }
 
@@ -56,7 +57,7 @@ public class LaboratorioUseCase {
             throw new RecursoNaoEncontradoException("Laboratório não encontrado: " + id);
         }
         if (produtorRepository.existsByLaboratorioId(id)) {
-            throw new ConflitoException("Laboratório possui produtores vinculados e não pode ser excluído.");
+            throw new ConflitoException("Laboratório possui produtores vinculados. Altere o laboratório desses produtores antes de excluir.");
         }
         repository.deleteById(id);
     }

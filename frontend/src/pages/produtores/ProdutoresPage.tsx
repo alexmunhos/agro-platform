@@ -20,7 +20,7 @@ export default function ProdutoresPage() {
   }
 
   async function excluir(produtor: Produtor) {
-    if (!confirm(`Excluir o produtor "${produtor.nome}"? As propriedades serão desvinculadas.`)) {
+    if (!confirm(`Excluir o produtor "${produtor.nome}"?`)) {
       return
     }
     try {

@@ -3,6 +3,7 @@ package com.agrotis.agroplatform.cadastro.domain.model;
 import com.agrotis.agroplatform.shared.domain.exception.DomainException;
 import com.agrotis.agroplatform.shared.domain.valueobject.Endereco;
 import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
+import com.agrotis.agroplatform.shared.domain.valueobject.Nome;
 import lombok.Getter;
 
 import java.math.BigDecimal;
@@ -12,7 +13,7 @@ import java.time.LocalDateTime;
 public class Propriedade {
 
     private Long id;
-    private String nome;
+    private Nome nome;
     private InscricaoFiscal inscricaoFiscal;
     private Endereco endereco;
     private BigDecimal areaHectares;
@@ -20,11 +21,11 @@ public class Propriedade {
     private LocalDateTime createdAt;
     private LocalDateTime lastModifiedAt;
 
-    public Propriedade(Long id, String nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
+    public Propriedade(Long id, Nome nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
                        BigDecimal areaHectares, Long produtorId, LocalDateTime createdAt, LocalDateTime lastModifiedAt) {
         validarCamposObrigatorios(nome, inscricaoFiscal, endereco);
         this.id = id;
-        this.nome = nome.trim();
+        this.nome = nome;
         this.inscricaoFiscal = inscricaoFiscal;
         this.endereco = endereco;
         this.areaHectares = validarArea(areaHectares);
@@ -33,14 +34,14 @@ public class Propriedade {
         this.lastModifiedAt = lastModifiedAt;
     }
 
-    public static Propriedade criar(String nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
+    public static Propriedade criar(Nome nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
                                     BigDecimal areaHectares) {
         return new Propriedade(null, nome, inscricaoFiscal, endereco, areaHectares, null, LocalDateTime.now(), null);
     }
 
-    public void atualizar(String nome, InscricaoFiscal inscricaoFiscal, Endereco endereco, BigDecimal areaHectares) {
+    public void atualizar(Nome nome, InscricaoFiscal inscricaoFiscal, Endereco endereco, BigDecimal areaHectares) {
         validarCamposObrigatorios(nome, inscricaoFiscal, endereco);
-        this.nome = nome.trim();
+        this.nome = nome;
         this.inscricaoFiscal = inscricaoFiscal;
         this.endereco = endereco;
         this.areaHectares = validarArea(areaHectares);
@@ -57,8 +58,8 @@ public class Propriedade {
         this.lastModifiedAt = LocalDateTime.now();
     }
 
-    private void validarCamposObrigatorios(String nome, InscricaoFiscal inscricaoFiscal, Endereco endereco) {
-        if (nome == null || nome.isBlank()) {
+    private void validarCamposObrigatorios(Nome nome, InscricaoFiscal inscricaoFiscal, Endereco endereco) {
+        if (nome == null) {
             throw new DomainException("Nome da propriedade é obrigatório.");
         }
         if (inscricaoFiscal == null) {

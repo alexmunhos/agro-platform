@@ -4,6 +4,7 @@ import com.agrotis.agroplatform.IntegrationTest;
 import org.junit.jupiter.api.Test;
 
 import static org.hamcrest.Matchers.containsInAnyOrder;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -62,19 +63,46 @@ class CadastroIntegrationTest extends IntegrationTest {
     }
 
     @Test
-    void excluirProdutorLiberaAsPropriedadesEDepoisPermiteExcluirOLaboratorio() throws Exception {
+    void naoExcluiRegistroComVinculoAteQueSejaDesvinculado() throws Exception {
         Long laboratorio = criarLaboratorio("Lab", "11222333000181");
         Long propriedade = criarPropriedade("Fazenda", "52998224725", 100);
         Long produtor = criarProdutor("93541134780", laboratorio, String.valueOf(propriedade));
 
-        mvc.perform(delete("/api/laboratorios/{id}", laboratorio)).andExpect(status().isConflict());
+        mvc.perform(delete("/api/laboratorios/{id}", laboratorio))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value(containsString("Altere o laboratório")));
+        mvc.perform(delete("/api/produtores/{id}", produtor))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value(containsString("Desvincule as propriedades")));
+        mvc.perform(delete("/api/propriedades/{id}", propriedade))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value(containsString("Desvincule-a do produtor")));
+
+        putJson("/api/produtores/" + produtor,
+                produtorJson("93541134780", laboratorio, "", "2026-01-10T12:00:00Z", "sem propriedades"))
+                .andExpect(status().isOk());
+
+        mvc.perform(delete("/api/propriedades/{id}", propriedade)).andExpect(status().isNoContent());
+        mvc.perform(delete("/api/produtores/{id}", produtor)).andExpect(status().isNoContent());
+        mvc.perform(delete("/api/laboratorios/{id}", laboratorio)).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void produtorSemPropriedadesPodeSerExcluidoDireto() throws Exception {
+        Long laboratorio = criarLaboratorio("Lab", "11222333000181");
+        Long produtor = criarProdutor("93541134780", laboratorio, "");
 
         mvc.perform(delete("/api/produtores/{id}", produtor)).andExpect(status().isNoContent());
-        mvc.perform(get("/api/propriedades/{id}", propriedade))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.produtorId").value(nullValue()));
+        mvc.perform(get("/api/laboratorios/{id}", laboratorio)).andExpect(status().isOk());
+    }
 
-        mvc.perform(delete("/api/laboratorios/{id}", laboratorio)).andExpect(status().isNoContent());
+    @Test
+    void nomeMaiorQueOLimiteRetornaErroDeValidacao() throws Exception {
+        postJson("/api/laboratorios", """
+                {"nome": "%s", "inscricaoFiscal": "11222333000181", "endereco": "Rua"}
+                """.formatted("A".repeat(151)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("Nome deve ter no máximo 150 caracteres."));
     }
 
     @Test

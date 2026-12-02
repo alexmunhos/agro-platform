@@ -46,7 +46,7 @@ public class SincronizadorLaboratorio {
             Laboratorio interno = existente.get();
             LaboratorioRequest req = estrategia == EstrategiaReconciliacao.MERGE
                     ? new LaboratorioRequest(
-                            valorOu(dados.nome(), interno.getNome()),
+                            valorOu(dados.nome(), interno.getNome().valor()),
                             valorOu(dados.inscricaoFiscal(), interno.getInscricaoFiscal().valor()),
                             valorOu(dados.endereco(), interno.getEndereco().logradouro()))
                     : new LaboratorioRequest(dados.nome(), dados.inscricaoFiscal(), dados.endereco());

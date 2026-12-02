@@ -120,9 +120,10 @@ Entre os módulos, a dependência também tem direção única: `analitico` usa 
 
 ### Cadastros
 
-- Toda entidade tem nome, inscrição fiscal e endereço. A inscrição fiscal é um value object que valida formato e dígitos verificadores de CPF e CNPJ, guarda só os dígitos e devolve o valor formatado.
-- **Produtor ↔ Propriedade (1:N):** uma propriedade pertence a no máximo um produtor. Tentar vincular uma propriedade de outro produtor retorna `409`. Ao editar ou excluir um produtor, as propriedades que saíram são desvinculadas, mas não apagadas.
-- **Produtor ↔ Laboratório (N:1):** todo produtor tem exatamente um laboratório. Um laboratório com produtores vinculados não pode ser excluído (`409`).
+- Toda entidade tem nome, inscrição fiscal e endereço, os três como value objects imutáveis e autovalidáveis. `InscricaoFiscal` valida formato e dígitos verificadores de CPF e CNPJ, guarda só os dígitos e devolve o valor formatado. `Nome` e `Endereco` exigem conteúdo, removem espaços do começo e do fim e respeitam o tamanho das colunas (150 e 255 caracteres), devolvendo `400` com mensagem clara em vez de estourar no banco.
+- **Produtor ↔ Propriedade (1:N):** uma propriedade pertence a no máximo um produtor. Tentar vincular uma propriedade de outro produtor retorna `409`. Ao editar um produtor, as propriedades retiradas da lista são desvinculadas, sem serem apagadas.
+- **Produtor ↔ Laboratório (N:1):** todo produtor tem exatamente um laboratório.
+- **Exclusão só sem vínculos:** nada é desvinculado automaticamente numa exclusão. Excluir um produtor com propriedades, uma propriedade vinculada a um produtor ou um laboratório com produtores retorna `409`, com a mensagem dizendo o que desvincular primeiro. O vínculo do produtor com o laboratório não bloqueia a exclusão do produtor, já que todo produtor tem laboratório e excluí-lo não deixa o laboratório inconsistente.
 - CPF/CNPJ duplicado na mesma entidade retorna `409`.
 - Erros seguem o formato RFC 7807 (`application/problem+json`). Erros de validação trazem o campo `campos` com a mensagem de cada campo inválido.
 
@@ -300,13 +301,14 @@ Pré-requisito: Docker em execução, porque os testes de integração sobem um 
 cd backend && ./mvnw test
 ```
 
-São 57 testes, que rodam em cerca de 15 segundos.
+São 63 testes, que rodam em cerca de 15 segundos.
 
 **Unitários** (sem Spring nem banco):
 
 | Classe | O que cobre |
 |---|---|
 | `InscricaoFiscalTest` | CPF e CNPJ válidos com e sem máscara, formatação, dígito verificador inválido (incluindo os documentos do enunciado), dígitos repetidos e tamanho errado |
+| `NomeEnderecoTest` | Remoção de espaços nas pontas, igualdade por valor, obrigatoriedade e tamanho máximo |
 | `ProdutorTest` | Regras do agregado: datas, laboratório obrigatório, limites do percentual de comissão e campos financeiros opcionais |
 | `MotorFinanceiroTest` | As três calculadoras com taxas fixas, escolha da estratégia pelo tipo, cálculo em lote e proteção contra duas estratégias para o mesmo tipo |
 | `MensagemIntegracaoTest` | Backoff exponencial (5s, 10s, 20s), DLQ ao esgotar as tentativas, falha permanente e regras do reprocessamento |
@@ -316,7 +318,7 @@ São 57 testes, que rodam em cerca de 15 segundos.
 
 | Classe | O que cobre |
 |---|---|
-| `CadastroIntegrationTest` | Vínculos produtor/propriedade/laboratório, desvínculo na edição e exclusão, conflitos (`409`), erros em `ProblemDetail`, `X-Correlation-Id` e versão do OpenAPI |
+| `CadastroIntegrationTest` | Vínculos produtor/propriedade/laboratório, desvínculo na edição, bloqueio de exclusão com vínculos e liberação depois de desvincular, conflitos (`409`), limite de tamanho do nome, erros em `ProblemDetail`, `X-Correlation-Id` e versão do OpenAPI |
 | `FinanceiroIntegrationTest` | Cálculos com dados vindos do banco, incluindo a soma de área do laboratório |
 | `LaboratorioAnaliticoIntegrationTest` | Cada filtro, a ordenação com e sem filtro de data inicial, nome em caixa alta, valor consolidado e validação de `qtdMinimaProdutores` |
 | `IntegracaoIntegrationTest` | Ingestão assíncrona com aninhados, reenvio idempotente (`SEM_ALTERACAO`), atualização, DLQ com correção e reprocessamento, reconciliação `MERGE` por CNPJ e resumo dos lotes |
@@ -336,6 +338,7 @@ Os testes de integração compartilham um único container e limpam as tabelas a
 - **Filtros opcionais de data com limites padrão.** Na consulta analítica, um filtro de data não informado vira um limite (1900-01-01 ou 9999-12-31) em vez de `:param IS NULL`. O PostgreSQL não consegue inferir o tipo de um parâmetro nulo nessa construção, e assim a consulta fica um `BETWEEN` simples, que aproveita os índices.
 - **Contagem do analítico considera só os produtores que passam nos filtros**, enquanto o valor financeiro considera todos os produtores do laboratório, por representar o valor do laboratório.
 - **Vínculo Produtor ↔ Propriedade mantido só em `propriedade.produtor_id`**, sincronizado pelo caso de uso com os métodos de domínio `vincularProdutor` e `desvincularProdutor`.
+- **Exclusão bloqueada enquanto houver vínculo**, em vez de desvincular ou apagar em cascata. Nada some sem o usuário perceber: a mensagem de erro diz exatamente o que desvincular primeiro.
 - **Liquibase** para as migrations e `ddl-auto: validate`: o Hibernate nunca altera o schema, só confere se as entidades batem com ele.
 
 ## Limitações e próximos passos

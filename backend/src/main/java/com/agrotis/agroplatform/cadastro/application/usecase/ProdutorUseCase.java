@@ -12,6 +12,7 @@ import com.agrotis.agroplatform.shared.domain.exception.DomainException;
 import com.agrotis.agroplatform.shared.domain.exception.RecursoNaoEncontradoException;
 import com.agrotis.agroplatform.shared.domain.valueobject.Endereco;
 import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
+import com.agrotis.agroplatform.shared.domain.valueobject.Nome;
 import java.util.List;
 
 import lombok.RequiredArgsConstructor;
@@ -33,7 +34,7 @@ public class ProdutorUseCase {
 
         List<Propriedade> propriedades = buscarPropriedades(req.propriedadeIds(), null);
         Produtor produtor = Produtor.criar(
-                req.nome(),
+                new Nome(req.nome()),
                 inscricao,
                 new Endereco(req.endereco()),
                 req.dataInicial(),
@@ -68,7 +69,7 @@ public class ProdutorUseCase {
 
         List<Propriedade> propriedades = buscarPropriedades(req.propriedadeIds(), id);
         produtor.atualizar(
-                req.nome(),
+                new Nome(req.nome()),
                 inscricao,
                 new Endereco(req.endereco()),
                 req.dataInicial(),
@@ -90,7 +91,11 @@ public class ProdutorUseCase {
         if (!produtorRepository.existsById(id)) {
             throw new RecursoNaoEncontradoException("Produtor não encontrado: " + id);
         }
-        atualizarVinculos(id, List.of());
+        int propriedadesVinculadas = propriedadeRepository.findByProdutorId(id).size();
+        if (propriedadesVinculadas > 0) {
+            throw new ConflitoException("Produtor possui " + propriedadesVinculadas
+                    + " propriedade(s) vinculada(s). Desvincule as propriedades antes de excluir.");
+        }
         produtorRepository.deleteById(id);
     }
 

@@ -11,7 +11,7 @@ public record LaboratorioResponse(
     public static LaboratorioResponse fromDomain(Laboratorio lab) {
         return new LaboratorioResponse(
                 lab.getId(),
-                lab.getNome(),
+                lab.getNome().valor(),
                 lab.getInscricaoFiscal().formatado(),
                 lab.getEndereco().logradouro()
         );

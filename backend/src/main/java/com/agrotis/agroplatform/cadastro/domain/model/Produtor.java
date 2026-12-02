@@ -3,6 +3,7 @@ package com.agrotis.agroplatform.cadastro.domain.model;
 import com.agrotis.agroplatform.shared.domain.exception.DomainException;
 import com.agrotis.agroplatform.shared.domain.valueobject.Endereco;
 import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
+import com.agrotis.agroplatform.shared.domain.valueobject.Nome;
 import lombok.Getter;
 
 import java.math.BigDecimal;
@@ -17,7 +18,7 @@ public class Produtor {
     private static final BigDecimal CEM = new BigDecimal("100");
 
     private Long id;
-    private String nome;
+    private Nome nome;
     private InscricaoFiscal inscricaoFiscal;
     private Endereco endereco;
     private Instant dataInicial;
@@ -30,14 +31,14 @@ public class Produtor {
     private LocalDateTime createdAt;
     private LocalDateTime lastModifiedAt;
 
-    public Produtor(Long id, String nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
+    public Produtor(Long id, Nome nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
                     Instant dataInicial, Instant dataFinal, String observacoes,
                     BigDecimal valorProducao, BigDecimal percentualComissao,
                     Laboratorio laboratorio, List<Propriedade> propriedades,
                     LocalDateTime createdAt, LocalDateTime lastModifiedAt) {
         validar(nome, inscricaoFiscal, endereco, dataInicial, dataFinal, laboratorio);
         this.id = id;
-        this.nome = nome.trim();
+        this.nome = nome;
         this.inscricaoFiscal = inscricaoFiscal;
         this.endereco = endereco;
         this.dataInicial = dataInicial;
@@ -53,7 +54,7 @@ public class Produtor {
         this.lastModifiedAt = lastModifiedAt;
     }
 
-    public static Produtor criar(String nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
+    public static Produtor criar(Nome nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
                                  Instant dataInicial, Instant dataFinal, String observacoes,
                                  BigDecimal valorProducao, BigDecimal percentualComissao,
                                  Laboratorio laboratorio, List<Propriedade> propriedades) {
@@ -61,12 +62,12 @@ public class Produtor {
                 valorProducao, percentualComissao, laboratorio, propriedades, LocalDateTime.now(), null);
     }
 
-    public void atualizar(String nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
+    public void atualizar(Nome nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
                           Instant dataInicial, Instant dataFinal, String observacoes,
                           BigDecimal valorProducao, BigDecimal percentualComissao,
                           Laboratorio laboratorio, List<Propriedade> novasPropriedades) {
         validar(nome, inscricaoFiscal, endereco, dataInicial, dataFinal, laboratorio);
-        this.nome = nome.trim();
+        this.nome = nome;
         this.inscricaoFiscal = inscricaoFiscal;
         this.endereco = endereco;
         this.dataInicial = dataInicial;
@@ -91,9 +92,9 @@ public class Produtor {
         this.lastModifiedAt = LocalDateTime.now();
     }
 
-    private void validar(String nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
+    private void validar(Nome nome, InscricaoFiscal inscricaoFiscal, Endereco endereco,
                          Instant dataInicial, Instant dataFinal, Laboratorio laboratorio) {
-        if (nome == null || nome.isBlank()) {
+        if (nome == null) {
             throw new DomainException("Nome do produtor é obrigatório.");
         }
         if (inscricaoFiscal == null) {

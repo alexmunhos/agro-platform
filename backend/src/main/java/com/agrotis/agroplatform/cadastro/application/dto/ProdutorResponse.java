@@ -22,7 +22,7 @@ public record ProdutorResponse(
     public static ProdutorResponse fromDomain(Produtor p) {
         return new ProdutorResponse(
                 p.getId(),
-                p.getNome(),
+                p.getNome().valor(),
                 p.getInscricaoFiscal().formatado(),
                 p.getEndereco().logradouro(),
                 p.getDataInicial(),

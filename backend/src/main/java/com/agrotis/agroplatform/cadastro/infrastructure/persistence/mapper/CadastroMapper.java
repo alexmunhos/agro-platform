@@ -8,6 +8,7 @@ import com.agrotis.agroplatform.cadastro.infrastructure.persistence.entity.Produ
 import com.agrotis.agroplatform.cadastro.infrastructure.persistence.entity.PropriedadeJpaEntity;
 import com.agrotis.agroplatform.shared.domain.valueobject.Endereco;
 import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
+import com.agrotis.agroplatform.shared.domain.valueobject.Nome;
 import java.util.List;
 import org.springframework.stereotype.Component;
 
@@ -17,7 +18,7 @@ public class CadastroMapper {
     public LaboratorioJpaEntity toEntity(Laboratorio domain) {
         return new LaboratorioJpaEntity(
                 domain.getId(),
-                domain.getNome(),
+                domain.getNome().valor(),
                 domain.getInscricaoFiscal().valor(),
                 domain.getEndereco().logradouro(),
                 domain.getCreatedAt(),
@@ -28,7 +29,7 @@ public class CadastroMapper {
     public Laboratorio toDomain(LaboratorioJpaEntity entity) {
         return new Laboratorio(
                 entity.getId(),
-                entity.getNome(),
+                new Nome(entity.getNome()),
                 new InscricaoFiscal(entity.getInscricaoFiscal()),
                 new Endereco(entity.getEndereco()),
                 entity.getCreatedAt(),
@@ -39,7 +40,7 @@ public class CadastroMapper {
     public PropriedadeJpaEntity toEntity(Propriedade domain) {
         return new PropriedadeJpaEntity(
                 domain.getId(),
-                domain.getNome(),
+                domain.getNome().valor(),
                 domain.getInscricaoFiscal().valor(),
                 domain.getEndereco().logradouro(),
                 domain.getAreaHectares(),
@@ -52,7 +53,7 @@ public class CadastroMapper {
     public Propriedade toDomain(PropriedadeJpaEntity entity) {
         return new Propriedade(
                 entity.getId(),
-                entity.getNome(),
+                new Nome(entity.getNome()),
                 new InscricaoFiscal(entity.getInscricaoFiscal()),
                 new Endereco(entity.getEndereco()),
                 entity.getAreaHectares(),
@@ -65,7 +66,7 @@ public class CadastroMapper {
     public ProdutorJpaEntity toEntity(Produtor domain) {
         return new ProdutorJpaEntity(
                 domain.getId(),
-                domain.getNome(),
+                domain.getNome().valor(),
                 domain.getInscricaoFiscal().valor(),
                 domain.getEndereco().logradouro(),
                 domain.getDataInicial(),
@@ -87,7 +88,7 @@ public class CadastroMapper {
 
         return new Produtor(
                 entity.getId(),
-                entity.getNome(),
+                new Nome(entity.getNome()),
                 new InscricaoFiscal(entity.getInscricaoFiscal()),
                 new Endereco(entity.getEndereco()),
                 entity.getDataInicial(),

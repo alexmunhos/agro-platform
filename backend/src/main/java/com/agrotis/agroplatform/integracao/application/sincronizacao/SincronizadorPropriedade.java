@@ -47,7 +47,7 @@ public class SincronizadorPropriedade {
             Propriedade interna = existente.get();
             PropriedadeRequest req = estrategia == EstrategiaReconciliacao.MERGE
                     ? new PropriedadeRequest(
-                            valorOu(dados.nome(), interna.getNome()),
+                            valorOu(dados.nome(), interna.getNome().valor()),
                             valorOu(dados.inscricaoFiscal(), interna.getInscricaoFiscal().valor()),
                             valorOu(dados.endereco(), interna.getEndereco().logradouro()),
                             valorOu(dados.areaHectares(), interna.getAreaHectares()))

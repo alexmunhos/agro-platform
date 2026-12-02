@@ -14,7 +14,7 @@ public record PropriedadeResponse(
     public static PropriedadeResponse fromDomain(Propriedade prop) {
         return new PropriedadeResponse(
                 prop.getId(),
-                prop.getNome(),
+                prop.getNome().valor(),
                 prop.getInscricaoFiscal().formatado(),
                 prop.getEndereco().logradouro(),
                 prop.getAreaHectares(),

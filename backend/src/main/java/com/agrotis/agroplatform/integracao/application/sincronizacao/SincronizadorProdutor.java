@@ -66,7 +66,7 @@ public class SincronizadorProdutor {
                     dados.percentualComissao(), laboratorioId, propriedadeIds);
         }
         return new ProdutorRequest(
-                valorOu(dados.nome(), interno.getNome()),
+                valorOu(dados.nome(), interno.getNome().valor()),
                 valorOu(dados.inscricaoFiscal(), interno.getInscricaoFiscal().valor()),
                 valorOu(dados.endereco(), interno.getEndereco().logradouro()),
                 valorOu(dados.dataInicial(), interno.getDataInicial()),
