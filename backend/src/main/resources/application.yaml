@@ -3,9 +3,9 @@ spring:
     name: agro-platform
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/agro_platform
-    username: agro
-    password: agro
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/agro_platform}
+    username: ${DB_USERNAME:agro}
+    password: ${DB_PASSWORD:agro}
     driver-class-name: org.postgresql.Driver
 
   jpa:

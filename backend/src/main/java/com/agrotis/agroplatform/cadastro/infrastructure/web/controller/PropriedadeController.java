@@ -2,6 +2,7 @@ package com.agrotis.agroplatform.cadastro.infrastructure.web.controller;
 
 import com.agrotis.agroplatform.cadastro.application.dto.*;
 import com.agrotis.agroplatform.cadastro.application.usecase.PropriedadeUseCase;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 
@@ -9,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "Propriedades", description = "Cadastro estrutural de propriedades")
 @RestController
 @RequestMapping("/api/propriedades")
 @RequiredArgsConstructor

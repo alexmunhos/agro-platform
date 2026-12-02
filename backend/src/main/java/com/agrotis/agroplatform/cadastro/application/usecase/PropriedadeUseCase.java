@@ -3,7 +3,8 @@ package com.agrotis.agroplatform.cadastro.application.usecase;
 import com.agrotis.agroplatform.cadastro.application.dto.*;
 import com.agrotis.agroplatform.cadastro.domain.model.Propriedade;
 import com.agrotis.agroplatform.cadastro.domain.repository.PropriedadeRepository;
-import com.agrotis.agroplatform.shared.domain.exception.DomainException;
+import com.agrotis.agroplatform.shared.domain.exception.ConflitoException;
+import com.agrotis.agroplatform.shared.domain.exception.RecursoNaoEncontradoException;
 import com.agrotis.agroplatform.shared.domain.valueobject.Endereco;
 import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
 import java.util.List;
@@ -20,11 +21,10 @@ public class PropriedadeUseCase {
 
     @Transactional
     public PropriedadeResponse criar(PropriedadeRequest req) {
-        Propriedade prop = Propriedade.criar(
-                req.nome(),
-                new InscricaoFiscal(req.inscricaoFiscal()),
-                new Endereco(req.endereco())
-        );
+        InscricaoFiscal inscricao = new InscricaoFiscal(req.inscricaoFiscal());
+        validarInscricaoUnica(inscricao, null);
+
+        Propriedade prop = Propriedade.criar(req.nome(), inscricao, new Endereco(req.endereco()));
         return PropriedadeResponse.fromDomain(repository.save(prop));
     }
 
@@ -35,28 +35,37 @@ public class PropriedadeUseCase {
 
     @Transactional(readOnly = true)
     public PropriedadeResponse buscarPorId(Long id) {
-        Propriedade prop = repository.findById(id)
-                .orElseThrow(() -> new DomainException("Propriedade não encontrada: " + id));
-        return PropriedadeResponse.fromDomain(prop);
+        return PropriedadeResponse.fromDomain(buscar(id));
     }
 
     @Transactional
     public PropriedadeResponse atualizar(Long id, PropriedadeRequest req) {
-        Propriedade prop = repository.findById(id)
-                .orElseThrow(() -> new DomainException("Propriedade não encontrada: " + id));
-        prop.atualizar(
-                req.nome(),
-                new InscricaoFiscal(req.inscricaoFiscal()),
-                new Endereco(req.endereco())
-        );
+        Propriedade prop = buscar(id);
+        InscricaoFiscal inscricao = new InscricaoFiscal(req.inscricaoFiscal());
+        validarInscricaoUnica(inscricao, id);
+
+        prop.atualizar(req.nome(), inscricao, new Endereco(req.endereco()));
         return PropriedadeResponse.fromDomain(repository.save(prop));
     }
 
     @Transactional
     public void excluir(Long id) {
         if (!repository.existsById(id)) {
-            throw new DomainException("Propriedade não encontrada: " + id);
+            throw new RecursoNaoEncontradoException("Propriedade não encontrada: " + id);
         }
         repository.deleteById(id);
+    }
+
+    private Propriedade buscar(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Propriedade não encontrada: " + id));
+    }
+
+    private void validarInscricaoUnica(InscricaoFiscal inscricao, Long idAtual) {
+        repository.findByInscricaoFiscal(inscricao).ifPresent(existente -> {
+            if (!existente.getId().equals(idAtual)) {
+                throw new ConflitoException("Já existe uma propriedade com a inscrição fiscal " + inscricao.formatado());
+            }
+        });
     }
 }

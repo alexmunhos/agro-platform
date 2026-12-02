@@ -7,8 +7,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(name = "produtor")
@@ -42,10 +40,6 @@ public class ProdutorJpaEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "laboratorio_id", nullable = false)
     private LaboratorioJpaEntity laboratorio;
-
-    @OneToMany
-    @JoinColumn(name = "produtor_id")
-    private List<PropriedadeJpaEntity> propriedades = new ArrayList<>();
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;

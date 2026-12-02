@@ -61,11 +61,6 @@ public class CadastroMapper {
     }
 
     public ProdutorJpaEntity toEntity(Produtor domain) {
-        LaboratorioJpaEntity labEntity = toEntity(domain.getLaboratorio());
-        List<PropriedadeJpaEntity> propEntities = domain.getPropriedades().stream()
-                .map(this::toEntity)
-                .toList();
-
         return new ProdutorJpaEntity(
                 domain.getId(),
                 domain.getNome(),
@@ -74,16 +69,15 @@ public class CadastroMapper {
                 domain.getDataInicial(),
                 domain.getDataFinal(),
                 domain.getObservacoes(),
-                labEntity,
-                propEntities,
+                toEntity(domain.getLaboratorio()),
                 domain.getCreatedAt(),
                 domain.getLastModifiedAt()
         );
     }
 
-    public Produtor toDomain(ProdutorJpaEntity entity) {
+    public Produtor toDomain(ProdutorJpaEntity entity, List<PropriedadeJpaEntity> propriedades) {
         Laboratorio labDomain = toDomain(entity.getLaboratorio());
-        List<Propriedade> propDomains = entity.getPropriedades().stream()
+        List<Propriedade> propDomains = propriedades.stream()
                 .map(this::toDomain)
                 .toList();
 

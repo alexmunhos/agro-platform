@@ -38,6 +38,11 @@ public class PropriedadeRepositoryImpl implements PropriedadeRepository {
     }
 
     @Override
+    public List<Propriedade> findByProdutorId(Long produtorId) {
+        return jpaRepository.findByProdutorId(produtorId).stream().map(mapper::toDomain).toList();
+    }
+
+    @Override
     public List<Propriedade> findAll() {
         return jpaRepository.findAll().stream().map(mapper::toDomain).toList();
     }

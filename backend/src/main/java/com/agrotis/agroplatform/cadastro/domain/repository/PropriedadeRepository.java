@@ -10,6 +10,7 @@ public interface PropriedadeRepository {
     Optional<Propriedade> findById(Long id);
     Optional<Propriedade> findByInscricaoFiscal(InscricaoFiscal inscricaoFiscal);
     List<Propriedade> findAllById(List<Long> ids);
+    List<Propriedade> findByProdutorId(Long produtorId);
     List<Propriedade> findAll();
     void deleteById(Long id);
     boolean existsById(Long id);

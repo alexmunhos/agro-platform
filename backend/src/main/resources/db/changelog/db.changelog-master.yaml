@@ -68,6 +68,19 @@ databaseChangeLog:
                   constraints:
                     nullable: false
               - column:
+                  name: data_inicial
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: data_final
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: observacoes
+                  type: TEXT
+              - column:
                   name: laboratorio_id
                   type: BIGINT
                   constraints:
@@ -135,23 +148,32 @@ databaseChangeLog:
             referencedTableName: produtor
             referencedColumnNames: id
             constraintName: fk_propriedade_produtor
+
   - changeSet:
-      id: 004-produtor-periodo-observacoes
+      id: 004-indices-vinculos-e-analitico
       author: alex.souza
       changes:
-        - addColumn:
+        - createIndex:
             tableName: produtor
+            indexName: idx_produtor_laboratorio_id
+            columns:
+              - column:
+                  name: laboratorio_id
+        - createIndex:
+            tableName: produtor
+            indexName: idx_produtor_data_inicial
             columns:
               - column:
                   name: data_inicial
-                  type: TIMESTAMP
-                  constraints:
-                    nullable: false
+        - createIndex:
+            tableName: produtor
+            indexName: idx_produtor_data_final
+            columns:
               - column:
                   name: data_final
-                  type: TIMESTAMP
-                  constraints:
-                    nullable: false
+        - createIndex:
+            tableName: propriedade
+            indexName: idx_propriedade_produtor_id
+            columns:
               - column:
-                  name: observacoes
-                  type: TEXT
+                  name: produtor_id
