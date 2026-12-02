@@ -300,6 +300,29 @@ Pré-requisito: Docker em execução, porque os testes de integração sobem um 
 cd backend && ./mvnw test
 ```
 
+São 57 testes, que rodam em cerca de 15 segundos.
+
+**Unitários** (sem Spring nem banco):
+
+| Classe | O que cobre |
+|---|---|
+| `InscricaoFiscalTest` | CPF e CNPJ válidos com e sem máscara, formatação, dígito verificador inválido (incluindo os documentos do enunciado), dígitos repetidos e tamanho errado |
+| `ProdutorTest` | Regras do agregado: datas, laboratório obrigatório, limites do percentual de comissão e campos financeiros opcionais |
+| `MotorFinanceiroTest` | As três calculadoras com taxas fixas, escolha da estratégia pelo tipo, cálculo em lote e proteção contra duas estratégias para o mesmo tipo |
+| `MensagemIntegracaoTest` | Backoff exponencial (5s, 10s, 20s), DLQ ao esgotar as tentativas, falha permanente e regras do reprocessamento |
+| `ProcessadorMensagensTest` | Classificação de erros: `DomainException` vai para a DLQ e erro de infraestrutura agenda nova tentativa |
+
+**Integração** (Spring Boot completo, MockMvc e PostgreSQL via Testcontainers):
+
+| Classe | O que cobre |
+|---|---|
+| `CadastroIntegrationTest` | Vínculos produtor/propriedade/laboratório, desvínculo na edição e exclusão, conflitos (`409`), erros em `ProblemDetail`, `X-Correlation-Id` e versão do OpenAPI |
+| `FinanceiroIntegrationTest` | Cálculos com dados vindos do banco, incluindo a soma de área do laboratório |
+| `LaboratorioAnaliticoIntegrationTest` | Cada filtro, a ordenação com e sem filtro de data inicial, nome em caixa alta, valor consolidado e validação de `qtdMinimaProdutores` |
+| `IntegracaoIntegrationTest` | Ingestão assíncrona com aninhados, reenvio idempotente (`SEM_ALTERACAO`), atualização, DLQ com correção e reprocessamento, reconciliação `MERGE` por CNPJ e resumo dos lotes |
+
+Os testes de integração compartilham um único container e limpam as tabelas antes de cada teste. O worker agendado fica desligado nesses testes, e cada teste processa a fila explicitamente, o que deixa o resultado determinístico, sem esperas por tempo.
+
 ---
 
 ## Decisões de design
