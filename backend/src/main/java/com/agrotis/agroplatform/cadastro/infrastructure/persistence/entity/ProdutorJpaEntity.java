@@ -1,12 +1,20 @@
 package com.agrotis.agroplatform.cadastro.infrastructure.persistence.entity;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "produtor")
+@Getter
+@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class ProdutorJpaEntity {
 
     @Id
@@ -45,34 +53,4 @@ public class ProdutorJpaEntity {
     @Column(name = "last_modified_at")
     private LocalDateTime lastModifiedAt;
 
-    protected ProdutorJpaEntity() {}
-
-    public ProdutorJpaEntity(Long id, String nome, String inscricaoFiscal, String endereco,
-                             LocalDateTime dataInicial, LocalDateTime dataFinal, String observacoes,
-                             LaboratorioJpaEntity laboratorio, List<PropriedadeJpaEntity> propriedades,
-                             LocalDateTime createdAt, LocalDateTime lastModifiedAt) {
-        this.id = id;
-        this.nome = nome;
-        this.inscricaoFiscal = inscricaoFiscal;
-        this.endereco = endereco;
-        this.dataInicial = dataInicial;
-        this.dataFinal = dataFinal;
-        this.observacoes = observacoes;
-        this.laboratorio = laboratorio;
-        this.propriedades = propriedades != null ? propriedades : new ArrayList<>();
-        this.createdAt = createdAt;
-        this.lastModifiedAt = lastModifiedAt;
-    }
-
-    public Long getId() { return id; }
-    public String getNome() { return nome; }
-    public String getInscricaoFiscal() { return inscricaoFiscal; }
-    public String getEndereco() { return endereco; }
-    public LocalDateTime getDataInicial() { return dataInicial; }
-    public LocalDateTime getDataFinal() { return dataFinal; }
-    public String getObservacoes() { return observacoes; }
-    public LaboratorioJpaEntity getLaboratorio() { return laboratorio; }
-    public List<PropriedadeJpaEntity> getPropriedades() { return propriedades; }
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public LocalDateTime getLastModifiedAt() { return lastModifiedAt; }
 }

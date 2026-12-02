@@ -6,18 +6,16 @@ import com.agrotis.agroplatform.cadastro.infrastructure.persistence.mapper.Cadas
 import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
 import java.util.List;
 import java.util.Optional;
+
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 @Repository
+@RequiredArgsConstructor
 public class LaboratorioRepositoryImpl implements LaboratorioRepository {
 
     private final SpringDataLaboratorioRepository jpaRepository;
     private final CadastroMapper mapper;
-
-    public LaboratorioRepositoryImpl(SpringDataLaboratorioRepository jpaRepository, CadastroMapper mapper) {
-        this.jpaRepository = jpaRepository;
-        this.mapper = mapper;
-    }
 
     @Override
     public Laboratorio save(Laboratorio laboratorio) {

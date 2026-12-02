@@ -4,20 +4,17 @@ import com.agrotis.agroplatform.cadastro.application.dto.*;
 import com.agrotis.agroplatform.cadastro.application.usecase.ProdutorUseCase;
 import jakarta.validation.Valid;
 import java.util.List;
+
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/produtores")
+@RequiredArgsConstructor
 public class ProdutorController {
 
     private final ProdutorUseCase useCase;
-
-    public ProdutorUseCase getUseCase() { return useCase; }
-
-    public ProdutorController(ProdutorUseCase useCase) {
-        this.useCase = useCase;
-    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

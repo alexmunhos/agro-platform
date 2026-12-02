@@ -7,17 +7,16 @@ import com.agrotis.agroplatform.shared.domain.exception.DomainException;
 import com.agrotis.agroplatform.shared.domain.valueobject.Endereco;
 import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
 import java.util.List;
+
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@RequiredArgsConstructor
 public class LaboratorioUseCase {
 
     private final LaboratorioRepository repository;
-
-    public LaboratorioUseCase(LaboratorioRepository repository) {
-        this.repository = repository;
-    }
 
     @Transactional
     public LaboratorioResponse criar(LaboratorioRequest req) {

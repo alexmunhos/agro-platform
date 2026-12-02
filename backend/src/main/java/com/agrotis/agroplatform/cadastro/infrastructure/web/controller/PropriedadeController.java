@@ -4,18 +4,17 @@ import com.agrotis.agroplatform.cadastro.application.dto.*;
 import com.agrotis.agroplatform.cadastro.application.usecase.PropriedadeUseCase;
 import jakarta.validation.Valid;
 import java.util.List;
+
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/propriedades")
+@RequiredArgsConstructor
 public class PropriedadeController {
 
     private final PropriedadeUseCase useCase;
-
-    public PropriedadeController(PropriedadeUseCase useCase) {
-        this.useCase = useCase;
-    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

@@ -1,10 +1,18 @@
 package com.agrotis.agroplatform.cadastro.infrastructure.persistence.entity;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "laboratorio")
+@Getter
+@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class LaboratorioJpaEntity {
 
     @Id
@@ -26,22 +34,4 @@ public class LaboratorioJpaEntity {
     @Column(name = "last_modified_at")
     private LocalDateTime lastModifiedAt;
 
-    protected LaboratorioJpaEntity() {}
-
-    public LaboratorioJpaEntity(Long id, String nome, String inscricaoFiscal, String endereco,
-                                LocalDateTime createdAt, LocalDateTime lastModifiedAt) {
-        this.id = id;
-        this.nome = nome;
-        this.inscricaoFiscal = inscricaoFiscal;
-        this.endereco = endereco;
-        this.createdAt = createdAt;
-        this.lastModifiedAt = lastModifiedAt;
-    }
-
-    public Long getId() { return id; }
-    public String getNome() { return nome; }
-    public String getInscricaoFiscal() { return inscricaoFiscal; }
-    public String getEndereco() { return endereco; }
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public LocalDateTime getLastModifiedAt() { return lastModifiedAt; }
 }

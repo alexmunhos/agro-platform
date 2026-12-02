@@ -6,18 +6,16 @@ import com.agrotis.agroplatform.cadastro.infrastructure.persistence.mapper.Cadas
 import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
 import java.util.List;
 import java.util.Optional;
+
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 @Repository
+@RequiredArgsConstructor
 public class PropriedadeRepositoryImpl implements PropriedadeRepository {
 
     private final SpringDataPropriedadeRepository jpaRepository;
     private final CadastroMapper mapper;
-
-    public PropriedadeRepositoryImpl(SpringDataPropriedadeRepository jpaRepository, CadastroMapper mapper) {
-        this.jpaRepository = jpaRepository;
-        this.mapper = mapper;
-    }
 
     @Override
     public Propriedade save(Propriedade propriedade) {

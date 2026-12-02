@@ -11,23 +11,18 @@ import com.agrotis.agroplatform.shared.domain.exception.DomainException;
 import com.agrotis.agroplatform.shared.domain.valueobject.Endereco;
 import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
 import java.util.List;
+
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@RequiredArgsConstructor
 public class ProdutorUseCase {
 
     private final ProdutorRepository produtorRepository;
     private final LaboratorioRepository laboratorioRepository;
     private final PropriedadeRepository propriedadeRepository;
-
-    public ProdutorUseCase(ProdutorRepository produtorRepository,
-                           LaboratorioRepository laboratorioRepository,
-                           PropriedadeRepository propriedadeRepository) {
-        this.produtorRepository = produtorRepository;
-        this.laboratorioRepository = laboratorioRepository;
-        this.propriedadeRepository = propriedadeRepository;
-    }
 
     @Transactional
     public ProdutorResponse criar(ProdutorRequest req) {

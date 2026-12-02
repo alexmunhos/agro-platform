@@ -4,18 +4,17 @@ import com.agrotis.agroplatform.cadastro.application.dto.*;
 import com.agrotis.agroplatform.cadastro.application.usecase.LaboratorioUseCase;
 import jakarta.validation.Valid;
 import java.util.List;
+
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/laboratorios")
+@RequiredArgsConstructor
 public class LaboratorioController {
 
     private final LaboratorioUseCase useCase;
-
-    public LaboratorioController(LaboratorioUseCase useCase) {
-        this.useCase = useCase;
-    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

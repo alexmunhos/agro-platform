@@ -3,11 +3,14 @@ package com.agrotis.agroplatform.cadastro.domain.model;
 import com.agrotis.agroplatform.shared.domain.exception.DomainException;
 import com.agrotis.agroplatform.shared.domain.valueobject.Endereco;
 import com.agrotis.agroplatform.shared.domain.valueobject.InscricaoFiscal;
+import lombok.Getter;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+@Getter
 public class Produtor {
 
     private Long id;
@@ -98,15 +101,4 @@ public class Produtor {
         }
     }
 
-    public Long getId() { return id; }
-    public String getNome() { return nome; }
-    public InscricaoFiscal getInscricaoFiscal() { return inscricaoFiscal; }
-    public Endereco getEndereco() { return endereco; }
-    public LocalDateTime getDataInicial() { return dataInicial; }
-    public LocalDateTime getDataFinal() { return dataFinal; }
-    public String getObservacoes() { return observacoes; }
-    public Laboratorio getLaboratorio() { return laboratorio; }
-    public List<Propriedade> getPropriedades() { return Collections.unmodifiableList(propriedades); }
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public LocalDateTime getLastModifiedAt() { return lastModifiedAt; }
 }
