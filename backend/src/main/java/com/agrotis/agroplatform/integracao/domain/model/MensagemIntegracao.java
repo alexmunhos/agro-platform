@@ -1,5 +1,7 @@
 package com.agrotis.agroplatform.integracao.domain.model;
 
+import com.agrotis.agroplatform.shared.domain.exception.DomainException;
+import java.time.Duration;
 import java.time.Instant;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -34,10 +36,36 @@ public class MensagemIntegracao {
         this.processadoEm = Instant.now();
     }
 
-    public void marcarFalha(String erro) {
+    public void marcarFalhaPermanente(String erro) {
         this.tentativas++;
         this.status = StatusMensagem.DLQ;
         this.ultimoErro = erro;
         this.processadoEm = Instant.now();
+    }
+
+    public void marcarFalhaTemporaria(String erro, int maxTentativas, Duration intervaloBase) {
+        this.tentativas++;
+        this.ultimoErro = erro;
+        if (tentativas >= maxTentativas) {
+            this.status = StatusMensagem.DLQ;
+            this.processadoEm = Instant.now();
+            return;
+        }
+        long multiplicador = (long) Math.pow(2, tentativas - 1);
+        this.proximaTentativa = Instant.now().plus(intervaloBase.multipliedBy(multiplicador));
+    }
+
+    public void reprocessar(String novoExternalId, String novoPayload) {
+        if (status != StatusMensagem.DLQ) {
+            throw new DomainException("Somente mensagens na DLQ podem ser reprocessadas.");
+        }
+        if (novoPayload != null) {
+            this.externalId = novoExternalId;
+            this.payload = novoPayload;
+        }
+        this.status = StatusMensagem.PENDENTE;
+        this.tentativas = 0;
+        this.proximaTentativa = Instant.now();
+        this.processadoEm = null;
     }
 }

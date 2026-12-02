@@ -19,4 +19,8 @@ public interface SpringDataMensagemIntegracaoRepository extends JpaRepository<Me
             StatusMensagem status, Instant agora);
 
     List<MensagemIntegracaoJpaEntity> findByLoteIdOrderByIdAsc(Long loteId);
+
+    List<MensagemIntegracaoJpaEntity> findByStatusOrderByIdDesc(StatusMensagem status);
+
+    List<MensagemIntegracaoJpaEntity> findByLoteIdAndStatus(Long loteId, StatusMensagem status);
 }

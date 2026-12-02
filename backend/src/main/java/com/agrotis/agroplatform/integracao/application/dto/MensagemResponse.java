@@ -7,15 +7,18 @@ import java.time.Instant;
 
 public record MensagemResponse(
         Long id,
+        Long loteId,
         String externalId,
         StatusMensagem status,
         ResultadoProcessamento resultado,
         int tentativas,
         String ultimoErro,
-        Instant processadoEm
+        Instant proximaTentativa,
+        Instant processadoEm,
+        String payload
 ) {
     public static MensagemResponse fromDomain(MensagemIntegracao m) {
-        return new MensagemResponse(m.getId(), m.getExternalId(), m.getStatus(), m.getResultado(),
-                m.getTentativas(), m.getUltimoErro(), m.getProcessadoEm());
+        return new MensagemResponse(m.getId(), m.getLoteId(), m.getExternalId(), m.getStatus(), m.getResultado(),
+                m.getTentativas(), m.getUltimoErro(), m.getProximaTentativa(), m.getProcessadoEm(), m.getPayload());
     }
 }

@@ -31,3 +31,7 @@ integracao:
   worker:
     intervalo-ms: 2000
     tamanho-lote: 50
+  retry:
+    max-tentativas: 5
+    intervalo-base: 5s
+  estrategia-reconciliacao: MERGE
