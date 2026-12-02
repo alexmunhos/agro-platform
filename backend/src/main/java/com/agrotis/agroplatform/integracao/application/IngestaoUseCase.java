@@ -11,9 +11,11 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class IngestaoUseCase {
@@ -30,6 +32,8 @@ public class IngestaoUseCase {
             String externalId = item.path("id").asText(null);
             mensagens.add(mensagemRepository.save(MensagemIntegracao.criar(lote.getId(), externalId, item.toString())));
         }
+        log.info("Lote {} recebido de {} com {} mensagem(ns) do tipo {}",
+                lote.getId(), lote.getSistemaOrigem(), mensagens.size(), lote.getTipoEntidade());
         return LoteResponse.fromDomain(lote, mensagens);
     }
 

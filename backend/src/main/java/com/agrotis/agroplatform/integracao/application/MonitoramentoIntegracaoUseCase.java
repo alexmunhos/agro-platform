@@ -12,9 +12,11 @@ import com.agrotis.agroplatform.shared.domain.exception.RecursoNaoEncontradoExce
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class MonitoramentoIntegracaoUseCase {
@@ -42,6 +44,7 @@ public class MonitoramentoIntegracaoUseCase {
         } else {
             mensagem.reprocessar(payloadCorrigido.path("id").asText(null), payloadCorrigido.toString());
         }
+        log.info("Mensagem {} devolvida para a fila{}", id, payloadCorrigido != null ? " com payload corrigido" : "");
         return MensagemResponse.fromDomain(mensagemRepository.save(mensagem));
     }
 
@@ -50,10 +53,12 @@ public class MonitoramentoIntegracaoUseCase {
         LoteIntegracao lote = loteRepository.findById(loteId)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Lote não encontrado: " + loteId));
 
-        for (MensagemIntegracao mensagem : mensagemRepository.findByLoteIdAndStatus(loteId, StatusMensagem.DLQ)) {
+        List<MensagemIntegracao> falhas = mensagemRepository.findByLoteIdAndStatus(loteId, StatusMensagem.DLQ);
+        for (MensagemIntegracao mensagem : falhas) {
             mensagem.reprocessar(null, null);
             mensagemRepository.save(mensagem);
         }
+        log.info("{} falha(s) do lote {} devolvida(s) para a fila", falhas.size(), loteId);
         return LoteResponse.fromDomain(lote, mensagemRepository.findByLoteId(loteId));
     }
 }

@@ -34,3 +34,5 @@ coverage/
 pgdata/
 *.tmp
 *.swp
+
+.claude
